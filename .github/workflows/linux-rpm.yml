@@ -1,0 +1,44 @@
+# An RPM of this tree, built by hand (2026-12-24). The release workflow makes the Linux packages only for a tag; this one is for
+# trying a branch's build on a machine that wants the package, without a Rust toolchain and its system headers on that machine.
+name: Linux RPM
+on:
+  workflow_dispatch:
+    inputs:
+      dist:
+        description: "RPM dist tag (empty for none, .el10 for Alma/RHEL 10)"
+        required: false
+        default: ""
+permissions:
+  contents: read
+jobs:
+  rpm:
+    # Inside Ubuntu 20.04 as the release's Linux job, so the program needs an older glibc than the runners' own and the package
+    # installs on Alma 8/9/10 too.
+    runs-on: ubuntu-latest
+    container: ubuntu:20.04
+    timeout-minutes: 90
+    steps:
+      - name: Tools and headers
+        env:
+          DEBIAN_FRONTEND: noninteractive
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends build-essential pkg-config git curl ca-certificates file rpm \
+            libxcb1-dev libxkbcommon-dev libxkbcommon-x11-dev libfreetype-dev libfontconfig1-dev
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          shared-key: linux-rpm
+      - name: RPM
+        run: ./packaging/linux/build-rpm.sh
+        env:
+          RPM_DIST: ${{ inputs.dist }}
+      - name: Upload
+        uses: actions/upload-artifact@v4
+        with:
+          name: rustyfiles-rpm
+          path: target/linux-rpm/rpmbuild/RPMS/**/*.rpm
+          if-no-files-found: error
