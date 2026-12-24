@@ -17,7 +17,7 @@
 use std::path::Path;
 use std::sync::atomic::{AtomicBool, Ordering};
 
-use gpui::App;
+use gpui::{App, AppContext};
 use parking_lot::Mutex;
 
 use crate::t;
