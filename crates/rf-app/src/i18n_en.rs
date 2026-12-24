@@ -3846,6 +3846,16 @@ pub const EN: &[(&str, &str)] = &[
     ("Başlat panelinin ya da Dock menüsünün güç menüsünde Yeniden başlat ya da Kapat seçilince onay adımı atlanır", "Skip the confirmation step when choosing Restart or Shut down in the power menu of the Start panel or Dock menu"),
     // Opt-in right-to-left languages (issue 2481, discussion 4246)
     ("Sağdan sola yerleşim yeni: bazı yerler henüz soldan sağa okunabilir.", "The right-to-left layout is new: some places may still read left to right."),
+    // A window as root (Linux, the user's request 2026-12-24): the password is asked by pkexec/polkit, the window is the whole
+    // program with administrator rights.
+    ("Yeni bir pencereyi root olarak aç", "Open a new window as root"),
+    ("Pencere yönetici izinleriyle açılır: her dosya, her klasör. Açmadan önce sistem parolanız sorulur (pkexec); parola sorulmazsa pencere açılmaz. Root penceresi kendi klasörlerini kullanır; kullanıcı klasörlerinize root olarak yazmaz.", "The window opens with administrator rights: every file, every folder. The system asks for your password first (pkexec); no password, no window. The root window keeps its own folders and never writes your folders as root."),
+    ("Root olarak aç", "Open as root"),
+    ("Parola bekleniyor…", "Waiting for the password…"),
+    ("Not opened: this program's own path is unknown.", "Not opened: this program's own path is unknown."),
+    ("Not opened: no pkexec to ask the password with (is polkit installed?).", "Not opened: no pkexec to ask the password with (is polkit installed?)."),
+    ("Not opened: the password question was put away.", "Not opened: the password question was put away."),
+    ("Not opened: the request was refused, or no authentication agent answered it.", "Not opened: the request was refused, or no authentication agent answered it."),
 ];
 
 

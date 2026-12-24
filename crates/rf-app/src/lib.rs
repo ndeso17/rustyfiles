@@ -8,6 +8,8 @@ pub(crate) use rf_i18n::t;
 #[path = "shell/desktop/typeahead.rs"]
 pub mod desktop_typeahead;
 #[cfg(target_os = "linux")]
+mod linux_root;
+#[cfg(target_os = "linux")]
 mod linux_stubs;
 #[cfg(target_os = "linux")]
 mod xwayland;

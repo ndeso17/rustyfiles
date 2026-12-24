@@ -6880,6 +6880,27 @@ fn advanced(p: &Palette, s: &Settings, cx: &mut App) -> Vec<AnyElement> {
     // turned on, and again when it is turned off (the helper and its task are removed then). Shown once a feature uses it
     // (`admin_helper::OFFERED`), or in a debug build, or when it is on already.
     part_at(out.len(), Sub::Admin);
+    // A window as root: Linux only, the user's request (2026-12-24). Not the Windows helper above (that one is a scheduled task and a
+    // prompt the user answers once); this asks the password each time through the desktop's own question (pkexec/polkit).
+    #[cfg(target_os = "linux")]
+    {
+        let open = crate::linux_root::opened();
+        let mut row = div().child(card(
+            p,
+            L::ShieldCheck,
+            t!("Yeni bir pencereyi root olarak aç"),
+            Some(t!("Pencere yönetici izinleriyle açılır: her dosya, her klasör. Açmadan önce sistem parolanız sorulur (pkexec); parola sorulmazsa pencere açılmaz. Root penceresi kendi klasörlerini kullanır; kullanıcı klasörlerinize root olarak yazmaz.")),
+            button("root-window", p, t!("Root olarak aç"), |_, cx| {
+                crate::linux_root::open(cx);
+            }),
+        ));
+        if let Some(n) = crate::linux_root::note() {
+            row = row.child(div().pl(px(56.)).pr_4().pb_3().text_xs().text_color(p.text_tertiary).child(n));
+        } else if open {
+            row = row.child(div().pl(px(56.)).pr_4().pb_3().text_xs().text_color(p.text_tertiary).child(t!("Parola bekleniyor…")));
+        }
+        out.push(row.into_any_element());
+    }
     if crate::admin_helper::OFFERED || cfg!(debug_assertions) || crate::admin_helper::ON.load(std::sync::atomic::Ordering::Relaxed) {
         let on = crate::admin_helper::ON.load(std::sync::atomic::Ordering::Relaxed);
         let busy = crate::admin_helper::busy();
