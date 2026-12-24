@@ -48,11 +48,12 @@ Short rules for a tool that writes code here (and for the person driving it). Th
 
 ## Building and trying
 
-```
-cargo test -p rf-app -p rf-win -p rf-core
-cargo run -p rf-app --bin rustyfiles -- C:\some\folder
-```
-
+- **Builds and tests run on GitHub Actions, never on this machine** (the user's rule, 2026-12-24: the
+  machine has no clang/mold/vulkan headers, a nearly full disk, and a build here is not what ships).
+  Push the branch and run the workflows there: `gh workflow run "Linux RPM" --ref <branch> -f dist=.el10`
+  for the package, and `gh workflow run CI --ref <branch>` for the tests (`check-linux` runs
+  `cargo test -p rf-linux`), then `gh run watch <id>` and `gh run download <id> -n rustyfiles-rpm`.
+  Do not run `cargo check`, `cargo test`, `cargo build` or `cargo run` locally.
 - **Try it in a copy with its own settings**, never on the user's real ones:
   `RUSTYFILES_CONFIG_DIR=<empty folder>` and `RUSTYFILES_MULTI_INSTANCE=1`.
 - Do not end `explorer.exe`, change the shell in the registry, or do anything that asks for
