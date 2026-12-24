@@ -4348,6 +4348,12 @@ fn appearance(p: &Palette, s: &Settings, cx: &mut App) -> Vec<AnyElement> {
                     let on = shown("drives");
                     move |_, cx| settings::update(cx, |s| show_section(s, "drives", !on))
                 })),
+                // the devices group (phones, flash disks, card readers): its own switch, as the drives' section has (the user,
+                // 2026-12-24)
+                sub(&pp, t!("Cihazlar"), None, switch("sb-devices", &pp, shown("devices"), {
+                    let on = shown("devices");
+                    move |_, cx| settings::update(cx, |s| show_section(s, "devices", !on))
+                })),
                 sub(&pp, t!("Sürücülerin doluluk çubuğu"), Some(t!("Her sürücünün adının altında ne kadarının dolu olduğunu gösteren ince çubuk")), switch("sb-drive-bars", &pp, bars, move |_, cx| {
                     settings::update(cx, |s| s.sidebar_drive_bars = !bars)
                 })),
