@@ -9804,6 +9804,35 @@ impl Workspace {
         );
         // Files: Settings stays at the bottom of the sidebar, under a divider (unless it is a button of its own, in the address row)
         let settings_on_bar = cx.global::<crate::settings::Settings>().toolbar_extra.iter().any(|k| k == "settings");
+        // A window as root, under Settings on the sidebar (the user, 2026-12-24). Not a place: it opens a second window of the program
+        // as root and pkexec asks the password for it (crate::linux_root), so the tab it stands on stays the user's own and nothing
+        // of the click is saved. Its row is drawn like the places' rows, without the pin, drop and right-click parts those have.
+        #[cfg(target_os = "linux")]
+        let root_row = {
+            let row_h = sidebar_row_height(if metrics && !rail { 32. } else if explorer_look || rail { 36. } else { 32. }, compact, medium, extra_compact);
+            Some(
+                h_flex()
+                    .id("sb-root")
+                    .flex_shrink_0()
+                    .min_h(px(row_h))
+                    .when(!compact && !medium, |d| d.py_1())
+                    .when(medium, |d| d.py(px(2.)))
+                    .px_2()
+                    .gap(px(8.))
+                    .items_center()
+                    .when(rail, |d| d.justify_center())
+                    .rounded(theme::RADIUS_SM)
+                    .map(|d| if metrics { d.text_size(px(12.)) } else { d.text_sm() })
+                    .cursor_pointer()
+                    .hover(|s| s.bg(p.hover))
+                    .child(Icon::new(L::ShieldCheck).size(px(16.)).text_color(p.text_secondary))
+                    .when(!rail, |d| d.child(t!("Yönetici")))
+                    .on_click(cx.listener(|_, _, _, cx| crate::linux_root::open(cx)))
+                    .into_any_element(),
+            )
+        };
+        #[cfg(not(target_os = "linux"))]
+        let root_row: Option<AnyElement> = None;
         v_flex()
             .w(px(if self.sidebar_rail { RAIL_W } else { self.sidebar_w }))
             .h_full()
@@ -9893,7 +9922,8 @@ impl Workspace {
                             .when(explorer_look && rail, |d| d.px(px(2.)))
                             .when(!explorer_look, |d| d.px_2())
                             .py_1()
-                            .child(settings),
+                            .child(settings)
+                            .children(root_row),
                     )
             })
     }

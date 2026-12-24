@@ -3546,6 +3546,8 @@ pub const EN: &[(&str, &str)] = &[
     ("Klasörleri kurallarla düzenleme", "Tidying folders with rules"),
     ("Çizim yöntemi, performans bilgisi", "Rendering method, performance info"),
     ("Yönetici izinleri", "Administrator rights"),
+    // the sidebar row under Settings that opens a window as root (Linux, 2026-12-24)
+    ("Yönetici", "Administrator"),
     ("Geliştirici", "Developer"),
     ("Düzenleyici, Git durumu", "Editor, Git status"),
     ("Tanılama", "Diagnostics"),

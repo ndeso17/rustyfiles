@@ -3568,5 +3568,14 @@
  "6fe48a88": "Keluar sekarang?",
  "ee713f98": "rustyfiles menjadi shell Windows saat Anda keluar lalu masuk lagi. Simpan pekerjaan yang sedang terbuka terlebih dahulu.",
  "bbecf93b": "Ganti nama item baru segera",
- "11bab896": "Setelah membuat file atau folder baru, namanya langsung dibuka untuk diubah dengan nama terpilih. Nonaktif: item baru hanya dipilih."
+ "11bab896": "Setelah membuat file atau folder baru, namanya langsung dibuka untuk diubah dengan nama terpilih. Nonaktif: item baru hanya dipilih.",
+ "7ae3bc07": "Administrator",
+ "ab38c7d2": "Buka jendela baru sebagai root",
+ "a35b0e25": "Jendela terbuka dengan hak administrator: semua file, semua folder. Sebelum dibuka, sistem meminta kata sandi Anda (pkexec); tanpa kata sandi, jendela tidak terbuka. Jendela root memakai folder pengaturannya sendiri dan tidak menulis ke folder Anda sebagai root.",
+ "5bec115a": "Buka sebagai root",
+ "fd0b8388": "Menunggu kata sandi…",
+ "669a80f2": "Tidak dibuka: lokasi program ini tidak diketahui.",
+ "6cb0a4b1": "Tidak dibuka: tidak ada pkexec untuk menanyakan kata sandi (polkit belum terpasang?).",
+ "8641065f": "Tidak dibuka: pertanyaan kata sandi ditutup.",
+ "548c3081": "Tidak dibuka: permintaan ditolak, atau tidak ada agen autentikasi yang menjawab."
 }

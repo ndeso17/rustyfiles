@@ -21683,5 +21683,59 @@
   "key": "Yeni bir dosya ya da klasör oluşturulunca adı seçili olarak hemen düzenlemeye açılır. Kapalıyken yeni öğe yalnızca seçilir.",
   "tr": "Yeni bir dosya ya da klasör oluşturulunca adı seçili olarak hemen düzenlemeye açılır. Kapalıyken yeni öğe yalnızca seçilir.",
   "en": "After creating a new file or folder, open its name for editing at once with the name selected. Off: the new item is only selected."
+ },
+ {
+  "id": "7ae3bc07",
+  "key": "Yönetici",
+  "tr": "Yönetici",
+  "en": "Administrator"
+ },
+ {
+  "id": "ab38c7d2",
+  "key": "Yeni bir pencereyi root olarak aç",
+  "tr": "Yeni bir pencereyi root olarak aç",
+  "en": "Open a new window as root"
+ },
+ {
+  "id": "a35b0e25",
+  "key": "Pencere yönetici izinleriyle açılır: her dosya, her klasör. Açmadan önce sistem parolanız sorulur (pkexec); parola sorulmazsa pencere açılmaz. Root penceresi kendi klasörlerini kullanır; kullanıcı klasörlerinize root olarak yazmaz.",
+  "tr": "Pencere yönetici izinleriyle açılır: her dosya, her klasör. Açmadan önce sistem parolanız sorulur (pkexec); parola sorulmazsa pencere açılmaz. Root penceresi kendi klasörlerini kullanır; kullanıcı klasörlerinize root olarak yazmaz.",
+  "en": "The window opens with administrator rights: every file, every folder. The system asks for your password first (pkexec); no password, no window. The root window keeps its own folders and never writes your folders as root."
+ },
+ {
+  "id": "5bec115a",
+  "key": "Root olarak aç",
+  "tr": "Root olarak aç",
+  "en": "Open as root"
+ },
+ {
+  "id": "fd0b8388",
+  "key": "Parola bekleniyor…",
+  "tr": "Parola bekleniyor…",
+  "en": "Waiting for the password…"
+ },
+ {
+  "id": "669a80f2",
+  "key": "Not opened: this program's own path is unknown.",
+  "tr": "Not opened: this program's own path is unknown.",
+  "en": "Not opened: this program's own path is unknown."
+ },
+ {
+  "id": "6cb0a4b1",
+  "key": "Not opened: no pkexec to ask the password with (is polkit installed?).",
+  "tr": "Not opened: no pkexec to ask the password with (is polkit installed?).",
+  "en": "Not opened: no pkexec to ask the password with (is polkit installed?)."
+ },
+ {
+  "id": "8641065f",
+  "key": "Not opened: the password question was put away.",
+  "tr": "Not opened: the password question was put away.",
+  "en": "Not opened: the password question was put away."
+ },
+ {
+  "id": "548c3081",
+  "key": "Not opened: the request was refused, or no authentication agent answered it.",
+  "tr": "Not opened: the request was refused, or no authentication agent answered it.",
+  "en": "Not opened: the request was refused, or no authentication agent answered it."
  }
 ]
