@@ -1284,12 +1284,14 @@ pub mod shellfolder {
         pub modified_ms: Option<i64>,
         pub created_ms: Option<i64>,
     }
-    pub fn is_namespace_name(_s: &str) -> bool { false }
-    pub fn browsable(_s: &str) -> Option<Place> { None }
-    pub fn display_name(_parsing: &str) -> Option<String> { None }
-    pub fn parent(_parsing: &str) -> Option<Place> { None }
-    pub fn devices() -> Vec<ShellChild> { Vec::new() }
-    pub fn list(_parsing: &str, _cancel: &dyn Fn() -> bool, _on_batch: &mut dyn FnMut(Vec<ShellChild>)) -> anyhow::Result<usize> { Ok(0) }
+    pub fn is_namespace_name(s: &str) -> bool { crate::mtp::path_of(s).is_some() }
+    pub fn browsable(s: &str) -> Option<Place> { crate::mtp::place(s) }
+    pub fn display_name(parsing: &str) -> Option<String> { crate::mtp::name_of(parsing) }
+    pub fn parent(parsing: &str) -> Option<Place> { crate::mtp::parent(parsing) }
+    pub fn devices() -> Vec<ShellChild> { crate::mtp::devices() }
+    pub fn list(parsing: &str, cancel: &dyn Fn() -> bool, on_batch: &mut dyn FnMut(Vec<ShellChild>)) -> anyhow::Result<usize> {
+        crate::mtp::list(parsing, cancel, on_batch)
+    }
     pub fn to_lines(_children: &[ShellChild]) -> String { String::new() }
     pub fn from_lines(_s: &str) -> Vec<ShellChild> { Vec::new() }
     pub fn copy_out(_sources: &[String], _dest: &std::path::Path) -> anyhow::Result<bool> { Ok(false) }

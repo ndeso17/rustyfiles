@@ -13,6 +13,9 @@ mod devices;
 mod inotify;
 pub mod lockers;
 pub mod gvfs;
+// Phones on Linux: the MTP mounts Bayu's own mount daemon (`org.bayu.Mounts1`) makes, as the shell's devices (the sidebar's
+// "Cihazlar", Home's device cards and a phone's folder listing).
+pub mod mtp;
 // SFTP (issue 1379) and the translator of the shared crates' texts (issue 1225): the Windows build's own code, which is plain
 // Rust. The stubs that stood here left SFTP out and showed those texts in Turkish.
 #[path = "../../rf-win/src/sftp.rs"]
